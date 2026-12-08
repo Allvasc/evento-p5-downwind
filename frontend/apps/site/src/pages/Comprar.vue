@@ -51,6 +51,7 @@ const ACTIVITY_TIPS: Record<string, string> = {
   "p5-downwind-day-presidio": "Concentração às 7h30 na P5 Kite House. Traga seu equipamento de kitesurf e protetor solar",
   "downwind-luau-p5-24out": "Concentração às 15h na P5 Kite House. Traga seu equipamento de kitesurf e protetor solar",
   "downwind-sertoes-icapui-28nov": "Abertura às 5h na P5 Kite House com café da manhã. Check-in 5h30 e embarque no ônibus às 6h15.",
+  "downwind-natal-p5-12dez": "Concentração na P5 Kite House e transfer até a Prainha. Traga seu equipamento de kitesurf e protetor solar",
 };
 function activityTip(slug: string): string | null {
   return ACTIVITY_TIPS[slug] ?? null;

@@ -7,15 +7,19 @@ import {
   Check,
   Compass,
   Ticket,
-  Coffee,
   Gift,
   Bus,
   LifeBuoy,
   Wind,
   PartyPopper,
-  MapPin,
-  ExternalLink,
   Sparkles,
+  Droplets,
+  Camera,
+  Sun,
+  Wine,
+  CupSoda,
+  Music,
+  TreePine,
 } from "lucide-vue-next";
 import { formatBRL, cleanTitle, isUnlimitedCapacity, type Product } from "@p5wellness/shared";
 import { api } from "@/lib/api";
@@ -82,12 +86,12 @@ function formatEventDate(iso: string) {
 
 const nextDateLabel = computed(() => {
   const sessions = nextSessions.value;
-  if (!sessions.length) return "Sábado, 28 de novembro";
+  if (!sessions.length) return "Sábado, 12 de dezembro";
   return formatEventDate(sessions[0].startsAt);
 });
 
-// A capacidade vem da turma (40 vagas nesta edição); 40 é só o fallback.
-const totalSpots = computed(() => nextSessions.value[0]?.capacity ?? 40);
+// A capacidade vem da turma (20 vagas nesta edição); 20 é só o fallback.
+const totalSpots = computed(() => nextSessions.value[0]?.capacity ?? 20);
 const spotsLeft = computed(() => {
   const s = nextSessions.value[0];
   return s ? Math.max(s.capacity - s.booked, 0) : null;
@@ -105,33 +109,34 @@ const spotsLabel = computed(() => {
 });
 
 const included = [
-  { icon: Ticket, title: "Inscrição Sertões Kitesurf", detail: "Sua inscrição na Categoria Experience do Sertões Kitesurf 2026." },
-  { icon: Coffee, title: "Café da manhã na P5", detail: "Estilo buffet a partir das 5h: café, sucos, frutas, tapiocas, cuscuz, pães e opções leves." },
-  { icon: Gift, title: "Kit participante oficial", detail: "Lycra, camiseta, boné e sacochila do Sertões Kitesurf." },
-  { icon: Bus, title: "Ônibus executivo", detail: "P5 → Icapuí na ida e Fortim → P5 na volta." },
-  { icon: LifeBuoy, title: "Equipe de acompanhamento", detail: "Água, isotônicos, frutas e snacks ao longo do dia." },
-  { icon: Wind, title: "Logística dos equipamentos", detail: "Transporte e espaço para o seu equipamento de kite." },
-  { icon: PartyPopper, title: "Entretenimento", detail: "Playlist e confraternização no retorno à P5." },
+  { icon: Bus, title: "Transfer até a Prainha", detail: "Saída da P5 Kite House até o ponto de largada, na Prainha." },
+  { icon: Droplets, title: "Hidratação", detail: "Água para você navegar bem hidratado." },
+  { icon: Gift, title: "Gorro de Papai Noel", detail: "Para navegar no clima do Natal." },
+  { icon: LifeBuoy, title: "Apoio na água", detail: "Equipe P5 acompanhando você durante todo o percurso." },
+  { icon: Wind, title: "Apoio dos kite boys", detail: "Os kite boys da P5 dando suporte a você no dia." },
+  { icon: Camera, title: "Registro fotográfico", detail: "Fotos da sua experiência no mar." },
+  { icon: Sun, title: "Day use na P5", detail: "Aproveite a estrutura da P5 Kite House depois do percurso." },
+  { icon: Wine, title: "Brinde natalino", detail: "Brinde de Natal na chegada à P5." },
+  { icon: CupSoda, title: "Cortesia na chegada", detail: "Uma caipirinha ou uma água de coco por participante." },
+  { icon: PartyPopper, title: "Festa de confraternização", detail: "Música, celebração e boas energias para encerrar o dia." },
 ];
 
+// Horário ainda a definir pela organização: os passos não mostram hora.
 const itinerary = [
-  { time: "1", title: "05h00 · Abertura da P5", detail: "Recepção e café da manhã." },
-  { time: "2", title: "05h30 · Check-in", detail: "Conferência de participantes e equipamentos." },
-  { time: "3", title: "06h15 · Embarque", detail: "Embarque no ônibus." },
-  { time: "4", title: "06h30 · Saída", detail: "Saída da P5 rumo a Ponta Grossa, Icapuí." },
-  { time: "5", title: "09h30 (estimativa) · Icapuí", detail: "Chegada e desembarque na Praia de Ponta Grossa, em Icapuí." },
-  { time: "6", title: "A confirmar · Largada oficial", detail: "Largada da Categoria Experience do Sertões Kitesurf: downwind de aproximadamente 40 km até Fortim." },
-  { time: "7", title: "Após o percurso · Fortim", detail: "Chegada ao Jaguaribe Lodge, em Fortim: encontro, hidratação e organização do embarque." },
-  { time: "8", title: "Final da tarde/noite · Retorno", detail: "Confraternização e retorno; chegada noturna à P5." },
+  { time: "1", title: "Concentração na P5", detail: "Encontro e check-in dos participantes e dos equipamentos na P5 Kite House." },
+  { time: "2", title: "Transfer até a Prainha", detail: "Saída da P5 rumo ao ponto de largada, na Prainha." },
+  { time: "3", title: "Downwind Prainha → P5", detail: "Navegação com apoio na água, kite boys e registro fotográfico, de gorro de Papai Noel." },
+  { time: "4", title: "Chegada e festa na P5", detail: "Brinde natalino, caipirinha ou água de coco de cortesia, day use e festa de confraternização." },
 ];
 
 // ── Arte do Evento / Campanha ─────────────────────────────────────────────────
-// Só o banner oficial, com texto de campanha e botão de compra do ingresso (sem ampliar/tela cheia).
+// Banner oficial com texto de campanha e botão de compra do ingresso (sem ampliar/tela cheia).
+// Sem arte desta edição ainda: com src vazio, o card mostra só a campanha e o botão de compra.
 const banner = {
-  src: "/arte-evento-p5-sertoes.webp",
-  alt: "Banner do P5 DownWind Day × Sertões Kitesurf: Icapuí → Fortim, ~40 km de downwind",
-  headline: "Sua largada no Sertões Kitesurf começa na P5.",
-  text: "Inscrição oficial, café da manhã, ônibus executivo e equipe de acompanhamento em um só ingresso. É só trazer o seu kite.",
+  src: "",
+  alt: "Arte do P5 DownWind Day de Natal: downwind da Prainha até a P5 Kite House",
+  headline: "O Natal também tem vento.",
+  text: "Downwind da Prainha até a P5, de gorro de Papai Noel, com apoio na água, kite boys e fotos. Na chegada, brinde natalino e festa de confraternização.",
 };
 </script>
 
@@ -218,18 +223,18 @@ const banner = {
               <Compass :size="14" class="text-magenta" />
               <span>P5 KITE HOUSE</span>
               <span class="text-ink-soft/40">·</span>
-              <img src="/sertoes-kitesurf-verde.webp" alt="Sertões Kitesurf" class="h-4 w-auto rounded-xs inline-block shadow-2xs" />
-              <span>SERTÕES KITESURF 2026</span>
+              <TreePine :size="14" class="text-magenta" />
+              <span>DOWNWIND DAY DE NATAL</span>
             </p>
 
             <h1 class="font-serif text-5xl font-black leading-[1.05] text-ink md:text-6xl">
-              Feito para quem leva o vento
-              <span class="text-magenta">a sério.</span>
+              O Natal também
+              <span class="text-magenta">tem vento.</span>
             </h1>
 
             <p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft md:text-lg">
-              <strong class="font-semibold text-ink">{{ nextDateLabel }}</strong> · Categoria Experience do Sertões Kitesurf 2026.
-              Downwind de aproximadamente 40 km de Ponta Grossa, em Icapuí, até Fortim, com a inscrição oficial, café da manhã, ônibus executivo e equipe de acompanhamento da P5.
+              <strong class="font-semibold text-ink">{{ nextDateLabel }}</strong> · Downwind da Prainha até a P5 Kite House,
+              com transfer, apoio na água, kite boys e registro fotográfico. Na chegada, brinde natalino e festa de confraternização na P5.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-5">
@@ -246,9 +251,9 @@ const banner = {
             </div>
 
             <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ink-soft">
-              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Inscrição Sertões Kitesurf inclusa</span>
-              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Abertura 5h · saída 6h30 da P5</span>
-              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Ônibus executivo ida e volta</span>
+              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Transfer P5 → Prainha incluso</span>
+              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Gorro de Papai Noel e brinde natalino</span>
+              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Festa de confraternização na P5</span>
               <span v-if="spotsLabel" class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> {{ spotsLabel }}</span>
             </div>
           </div>
@@ -259,12 +264,10 @@ const banner = {
               <div class="text-center">
                 <div class="inline-flex items-center gap-2.5">
                   <img src="/logo-downwind.webp" :alt="productTitle" class="h-7 w-auto" />
-                  <span class="text-xs font-semibold text-ink-soft/40">×</span>
-                  <img src="/sertoes-kitesurf-verde.webp" alt="Sertões Kitesurf" class="h-7 w-auto rounded-sm shadow-2xs" />
-                  <span class="rounded-full border border-magenta/30 bg-magenta/10 px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-magenta uppercase">Experience</span>
+                  <span class="rounded-full border border-magenta/30 bg-magenta/10 px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-magenta uppercase">Natal</span>
                 </div>
                 <p class="mt-2 text-xs font-medium text-ink-soft">
-                  {{ isFree ? "Inscrição gratuita" : "Um valor" }}, tudo incluso.
+                  {{ isFree ? "Inscrição gratuita" : "Com ou sem lycra" }}, tudo incluso.
                 </p>
               </div>
 
@@ -283,7 +286,7 @@ const banner = {
                 >
                   <div class="pr-2">
                     <h3 class="font-serif text-sm font-bold text-ink">{{ cleanTitle(p.title) }}</h3>
-                    <p class="mt-1 text-xs text-ink-soft">Categoria Experience · Icapuí → Fortim</p>
+                    <p class="mt-1 text-xs text-ink-soft">Prainha → P5 Kite House</p>
                   </div>
 
                   <div class="shrink-0 text-right">
@@ -296,16 +299,16 @@ const banner = {
               <!-- Route details footer inside card -->
               <div class="mt-6 flex items-center justify-between border-t border-line/60 pt-4 text-xs text-ink-soft">
                 <div>
-                  <p class="font-mono text-[9px] font-bold uppercase tracking-wider text-ink-soft">Largada · Ponta Grossa</p>
-                  <p class="font-serif font-bold text-ink">Icapuí</p>
+                  <p class="font-mono text-[9px] font-bold uppercase tracking-wider text-ink-soft">Largada</p>
+                  <p class="font-serif font-bold text-ink">Prainha</p>
                 </div>
                 <div class="flex flex-col items-center">
                   <Wind :size="18" class="text-magenta shrink-0" />
-                  <span class="font-mono text-[9px] text-ink-soft">~40 km</span>
+                  <span class="font-mono text-[9px] text-ink-soft">downwind</span>
                 </div>
                 <div class="text-right">
-                  <p class="font-mono text-[9px] font-bold uppercase tracking-wider text-ink-soft">Chegada · Jaguaribe Lodge</p>
-                  <p class="font-serif font-bold text-ink">Fortim</p>
+                  <p class="font-mono text-[9px] font-bold uppercase tracking-wider text-ink-soft">Chegada · Festa</p>
+                  <p class="font-serif font-bold text-ink">P5 Kite House</p>
                 </div>
               </div>
             </div>
@@ -333,7 +336,7 @@ const banner = {
               <span class="text-magenta">incluso.</span>
             </h2>
             <p class="text-base leading-relaxed text-ink-soft">
-              Da recepção com café da manhã às 5h na P5 Kite House à chegada noturna, passando pela inscrição no Sertões Kitesurf, pelo ônibus executivo e pela equipe de acompanhamento, tudo já está no seu ingresso.
+              Do transfer da P5 até a Prainha à festa de confraternização na chegada, passando pelo apoio na água, pelos kite boys e pelo registro fotográfico, tudo já está no seu ingresso.
             </p>
           </div>
 
@@ -358,7 +361,7 @@ const banner = {
       <!-- SECTION: PERCURSO / COMO FUNCIONA -->
       <section id="percurso" class="py-20">
         <div class="mx-auto max-w-6xl px-6">
-          <p class="eyebrow mb-2"><WaveIcon :size="14" /> PONTA GROSSA, ICAPUÍ → FORTIM · ~40 KM</p>
+          <p class="eyebrow mb-2"><WaveIcon :size="14" /> PRAINHA → P5 KITE HOUSE</p>
           <h2 class="font-serif text-3xl font-bold text-ink md:text-5xl">
             Como funciona <span class="text-magenta">o seu dia.</span>
           </h2>
@@ -377,62 +380,44 @@ const banner = {
           </div>
 
           <p class="mt-12 text-xs italic text-ink-soft">
-            Os horários dependem da programação oficial do Sertões Kitesurf, do trânsito, do vento e do mar.
+            O horário de concentração na P5 será divulgado pela equipe. O percurso depende do vento e do mar.
           </p>
         </div>
       </section>
 
-      <!-- SECTION: SERTÕES KITESURF · CATEGORIA EXPERIENCE -->
-      <section id="sertoes" class="border-t border-line/60 bg-ink py-20 text-white">
+      <!-- SECTION: FESTA DE CONFRATERNIZAÇÃO NA P5 -->
+      <section id="festa" class="border-t border-line/60 bg-ink py-20 text-white">
         <div class="mx-auto max-w-6xl px-6">
-          <div class="mb-8 flex flex-wrap items-center gap-4">
-            <img src="/sertoes-kitesurf-verde.webp" alt="Sertões Kitesurf" class="h-16 w-auto rounded-xl shadow-lg ring-1 ring-white/10" />
-            <img src="/sertoes-experience-white.webp" alt="Sertões Experience" class="h-10 w-auto opacity-95" />
-          </div>
-          <p class="font-mono text-xs font-medium tracking-widest uppercase text-white/60">SERTÕES KITESURF 2026 · CATEGORIA EXPERIENCE</p>
+          <p class="font-mono text-xs font-medium tracking-widest uppercase text-white/60">FESTA DE CONFRATERNIZAÇÃO NA P5</p>
           <h2 class="mt-2 font-serif text-3xl font-bold leading-tight md:text-4xl">
-            Sua largada no <span class="text-sky-300">Sertões Kitesurf.</span>
+            Depois do mar, <span class="text-sky-300">festa de Natal.</span>
           </h2>
           <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">
-            O pacote P5 inclui a sua inscrição na Categoria Experience do Sertões Kitesurf 2026: a etapa de 28 de novembro, com largada na Praia de Ponta Grossa, em Icapuí, e chegada ao Jaguaribe Lodge, em Fortim.
+            Depois de uma experiência incrível no mar, todos os participantes se reúnem para uma festa especial de Natal na P5 Kite House.
           </p>
 
           <div class="mt-12 grid gap-8 md:grid-cols-3">
             <div class="flex flex-col gap-3">
-              <MapPin :size="26" class="text-sky-300" />
-              <h3 class="font-serif text-lg font-bold">Percurso com guias exclusivos</h3>
+              <Music :size="26" class="text-sky-300" />
+              <h3 class="font-serif text-lg font-bold">Música e celebração</h3>
               <p class="text-sm leading-relaxed text-white/70">
-                Cerca de 40 km de downwind de Icapuí a Fortim, acompanhados por guias exclusivos.
+                Música, boas energias e muita confraternização para encerrar o dia em grande estilo.
               </p>
             </div>
             <div class="flex flex-col gap-3">
-              <Gift :size="26" class="text-sky-300" />
-              <h3 class="font-serif text-lg font-bold">Kit participante oficial</h3>
+              <Wine :size="26" class="text-sky-300" />
+              <h3 class="font-serif text-lg font-bold">Brinde de Natal</h3>
               <p class="text-sm leading-relaxed text-white/70">
-                Lycra, camiseta, boné e sacochila do Sertões Kitesurf.
+                Brinde natalino na chegada e uma caipirinha ou água de coco de cortesia.
               </p>
             </div>
             <div class="flex flex-col gap-3">
-              <PartyPopper :size="26" class="text-sky-300" />
-              <h3 class="font-serif text-lg font-bold">Vilas e festa de encerramento</h3>
+              <Sun :size="26" class="text-sky-300" />
+              <h3 class="font-serif text-lg font-bold">Day use na P5</h3>
               <p class="text-sm leading-relaxed text-white/70">
-                Livre acesso às vilas do evento e à festa de encerramento.
+                Aproveite a estrutura da P5 Kite House com a galera do kite.
               </p>
             </div>
-          </div>
-
-          <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p class="max-w-xl text-xs leading-relaxed text-white/50">
-              Inscrição na Categoria Experience sujeita à disponibilidade de vagas e às regras da organização do Sertões Kitesurf.
-            </p>
-            <a
-              href="https://sertoes.com.br/kite/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-sky-300 hover:text-white"
-            >
-              Conheça o Sertões Kitesurf <ExternalLink :size="14" />
-            </a>
           </div>
         </div>
       </section>
@@ -445,21 +430,27 @@ const banner = {
               <Sparkles :size="14" class="text-magenta" /> MATERIAL VISUAL OFICIAL
             </p>
             <h2 class="font-serif text-3xl font-bold text-ink md:text-5xl">
-              Arte oficial <span class="text-magenta">do evento.</span>
+              <template v-if="banner.src">Arte oficial <span class="text-magenta">do evento.</span></template>
+              <template v-else>P5 DownWind Day <span class="text-magenta">de Natal.</span></template>
             </h2>
             <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft">
-              O P5 DownWind Day na Categoria Experience do Sertões Kitesurf 2026: um dia de downwind com tudo incluso, da P5 Kite House até Fortim.
+              Um dia para reunir a galera do kite, celebrar o Natal e aproveitar o melhor do mar: downwind da Prainha até a P5 Kite House e festa de confraternização na chegada.
             </p>
           </div>
 
           <!-- Card da Arte + Campanha -->
           <div class="overflow-hidden rounded-3xl border border-line/80 bg-white shadow-xl">
-            <div class="bg-warm/30">
+            <div v-if="banner.src" class="bg-warm/30">
               <img :src="banner.src" :alt="banner.alt" class="block h-auto w-full" />
             </div>
 
             <!-- Rodapé: texto de campanha + compra do ingresso -->
-            <div class="flex flex-col gap-5 border-t border-line/60 bg-white p-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8">
+            <div
+              :class="[
+                'flex flex-col gap-5 bg-white p-6 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8',
+                banner.src ? 'border-t border-line/60' : '',
+              ]"
+            >
               <div class="max-w-2xl">
                 <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-magenta">
                   {{ nextDateLabel }}<template v-if="spotsLabel"> · {{ spotsLabel }}</template>
@@ -483,10 +474,10 @@ const banner = {
         <div class="mx-auto max-w-5xl px-6 text-center">
           <p class="eyebrow mb-2 justify-center">{{ isFree ? "EVENTO GRATUITO · R$ 0,00" : "INGRESSO" }}</p>
           <h2 class="font-serif text-3xl font-bold text-ink md:text-5xl">
-            {{ isFree ? "Evento gratuito," : "Um valor," }} <span class="text-magenta">tudo incluso.</span>
+            {{ isFree ? "Evento gratuito," : "Com ou sem lycra," }} <span class="text-magenta">tudo incluso.</span>
           </h2>
           <p class="mt-3 text-sm text-ink-soft">
-            <template v-if="spotsLabel">{{ spotsLabel }}. </template>{{ nextDateLabel }} · Categoria Experience do Sertões Kitesurf · Icapuí → Fortim.
+            <template v-if="spotsLabel">{{ spotsLabel }}. </template>{{ nextDateLabel }} · Downwind Prainha → P5 Kite House e festa de Natal na P5.
             {{ isFree ? "Inscrição gratuita com confirmação instantânea." : "Pagamento seguro via Pix." }}
           </p>
 
@@ -518,14 +509,10 @@ const banner = {
       <!-- FOOTER -->
       <footer class="border-t border-line/80 bg-ink py-12 text-white">
         <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
-          <div class="flex items-center gap-3">
-            <img src="/logo-downwind-dark.webp" alt="P5 DownWind Day" class="h-8 w-auto" />
-            <span class="text-white/30 text-sm font-light">×</span>
-            <img src="/sertoes-kitesurf-white.webp" alt="Sertões Kitesurf" class="h-8 w-auto opacity-90 transition-opacity hover:opacity-100" />
-          </div>
+          <img src="/logo-downwind-dark.webp" alt="P5 DownWind Day" class="h-8 w-auto" />
 
           <p class="text-xs text-white/60 text-center md:text-left">
-            P5 Kite House & Sertões Kitesurf.<br />
+            P5 Kite House.<br />
             Vento a favor, mar em movimento.
           </p>
 

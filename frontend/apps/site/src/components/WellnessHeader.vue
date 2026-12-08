@@ -37,7 +37,7 @@ const authStore = useAuthStore();
 const navItems = [
   { label: "O que inclui", target: "#inclui" },
   { label: "Percurso", target: "#percurso" },
-  { label: "Sertões Kitesurf", target: "#sertoes" },
+  { label: "Festa de Natal", target: "#festa" },
   { label: "Arte do Evento", target: "#arte-evento" },
   { label: "Preço", target: "#preco" },
 ];
@@ -75,10 +75,6 @@ function handleLogout() {
       </RouterLink>
       <RouterLink v-else to="/" aria-label="P5 DownWind Day" class="flex shrink-0 items-center gap-2.5 sm:gap-3 group">
         <img src="/logo-downwind.webp" alt="P5 DownWind Day" class="h-7 w-auto sm:h-9" />
-        <template v-if="!hideNav">
-          <span class="hidden h-5 w-px bg-line/80 sm:block"></span>
-          <img src="/sertoes-kitesurf-verde.webp" alt="Sertões Kitesurf" class="hidden h-8 w-auto rounded-sm shadow-2xs transition-transform group-hover:scale-105 sm:block" />
-        </template>
       </RouterLink>
 
       <!-- O menu só aparece quando cabe inteiro numa linha (xl); abaixo disso o header fica com logo + acesso + CTA. -->
