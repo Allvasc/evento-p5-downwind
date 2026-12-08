@@ -13,3 +13,4 @@ UPDATE events
        updated_at = now()
  WHERE id = '00000000-0000-0000-0000-0000000000e2';
 -- +goose StatementEnd
+
