@@ -41,20 +41,20 @@ const faqs: FaqItem[] = [
   },
   {
     icon: Ticket,
-    question: "Como funciona a inscrição no Sertões Kitesurf?",
+    question: "O que está incluso no DownWind Day de Natal?",
     answer: [
-      "O pacote inclui a sua inscrição na Categoria Experience do Sertões Kitesurf 2026: a etapa de 28/11, com largada na Praia de Ponta Grossa, em Icapuí, e chegada ao Jaguaribe Lodge, em Fortim (cerca de 40 km).",
-      "A inscrição dá direito ao kit participante oficial (lycra, camiseta, boné e sacochila), ao percurso acompanhado por guias exclusivos e ao livre acesso às vilas e à festa de encerramento.",
-      "A inscrição está sujeita à disponibilidade de vagas e às regras da organização do Sertões Kitesurf.",
+      "Sábado, 12/12: downwind da Prainha até a P5 Kite House. Abertura às 7h na P5 com café da manhã; a van sai para a Prainha às 8h30, no máximo.",
+      "Inclui café da manhã, van da P5 até a Prainha, hidratação, gorro de Papai Noel, apoio na água durante o percurso, apoio dos kite boys, registro fotográfico, day use na P5, brinde natalino, uma caipirinha ou água de coco de cortesia e a festa de confraternização na P5.",
+      "São dois ingressos: sem lycra (R$ 100) ou com a lycra exclusiva P5 (R$ 120).",
     ],
   },
   {
     icon: Backpack,
     question: "O que eu levo para o DownWind Day?",
     answer: [
-      "Seu próprio equipamento de kite (kite, barra, trapézio e prancha). A P5 cuida da logística e do transporte dele no dia.",
+      "Seu próprio equipamento de kite (kite, barra, trapézio e prancha).",
       "Protetor solar e roupa de neoprene ou lycra.",
-      "Chegue às 5h na P5 Kite House: check-in às 5h30 e embarque no ônibus às 6h15.",
+      "Chegue às 7h na P5 Kite House para o café da manhã: a van sai para a Prainha às 8h30, no máximo.",
     ],
   },
   {
