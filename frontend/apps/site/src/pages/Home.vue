@@ -7,6 +7,7 @@ import {
   Check,
   Compass,
   Ticket,
+  Coffee,
   Gift,
   Bus,
   LifeBuoy,
@@ -109,7 +110,8 @@ const spotsLabel = computed(() => {
 });
 
 const included = [
-  { icon: Bus, title: "Transfer até a Prainha", detail: "Saída da P5 Kite House até o ponto de largada, na Prainha." },
+  { icon: Coffee, title: "Café da manhã na P5", detail: "A partir das 7h, antes da saída para a Prainha." },
+  { icon: Bus, title: "Van até a Prainha", detail: "Saída da P5 Kite House às 8h30 até o ponto de largada, na Prainha." },
   { icon: Droplets, title: "Hidratação", detail: "Água para você navegar bem hidratado." },
   { icon: Gift, title: "Gorro de Papai Noel", detail: "Para navegar no clima do Natal." },
   { icon: LifeBuoy, title: "Apoio na água", detail: "Equipe P5 acompanhando você durante todo o percurso." },
@@ -121,10 +123,9 @@ const included = [
   { icon: PartyPopper, title: "Festa de confraternização", detail: "Música, celebração e boas energias para encerrar o dia." },
 ];
 
-// Horário ainda a definir pela organização: os passos não mostram hora.
 const itinerary = [
-  { time: "1", title: "Concentração na P5", detail: "Encontro e check-in dos participantes e dos equipamentos na P5 Kite House." },
-  { time: "2", title: "Transfer até a Prainha", detail: "Saída da P5 rumo ao ponto de largada, na Prainha." },
+  { time: "1", title: "07h00 · Abertura da P5", detail: "Café da manhã e check-in dos participantes e dos equipamentos na P5 Kite House." },
+  { time: "2", title: "08h30 · Saída da van", detail: "A van sai da P5 rumo ao ponto de largada, na Prainha (no máximo às 8h30)." },
   { time: "3", title: "Downwind Prainha → P5", detail: "Navegação com apoio na água, kite boys e registro fotográfico, de gorro de Papai Noel." },
   { time: "4", title: "Chegada e festa na P5", detail: "Brinde natalino, caipirinha ou água de coco de cortesia, day use e festa de confraternização." },
 ];
@@ -234,7 +235,7 @@ const banner = {
 
             <p class="mt-6 max-w-md text-base leading-relaxed text-ink-soft md:text-lg">
               <strong class="font-semibold text-ink">{{ nextDateLabel }}</strong> · Downwind da Prainha até a P5 Kite House,
-              com transfer, apoio na água, kite boys e registro fotográfico. Na chegada, brinde natalino e festa de confraternização na P5.
+              com café da manhã às 7h, van até a Prainha, apoio na água, kite boys e registro fotográfico. Na chegada, brinde natalino e festa de confraternização na P5.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-5">
@@ -251,7 +252,7 @@ const banner = {
             </div>
 
             <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ink-soft">
-              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Transfer P5 → Prainha incluso</span>
+              <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Café da manhã 7h · van sai 8h30</span>
               <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Gorro de Papai Noel e brinde natalino</span>
               <span class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> Festa de confraternização na P5</span>
               <span v-if="spotsLabel" class="inline-flex items-center gap-1.5"><Check :size="15" class="text-magenta" /> {{ spotsLabel }}</span>
@@ -336,7 +337,7 @@ const banner = {
               <span class="text-magenta">incluso.</span>
             </h2>
             <p class="text-base leading-relaxed text-ink-soft">
-              Do transfer da P5 até a Prainha à festa de confraternização na chegada, passando pelo apoio na água, pelos kite boys e pelo registro fotográfico, tudo já está no seu ingresso.
+              Do café da manhã às 7h na P5 à festa de confraternização na chegada, passando pela van até a Prainha, pelo apoio na água, pelos kite boys e pelo registro fotográfico, tudo já está no seu ingresso.
             </p>
           </div>
 
@@ -380,7 +381,7 @@ const banner = {
           </div>
 
           <p class="mt-12 text-xs italic text-ink-soft">
-            O horário de concentração na P5 será divulgado pela equipe. O percurso depende do vento e do mar.
+            Chegue cedo: a van sai da P5 às 8h30, no máximo. O percurso depende do vento e do mar.
           </p>
         </div>
       </section>

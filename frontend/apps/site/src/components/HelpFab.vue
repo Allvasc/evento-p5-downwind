@@ -43,8 +43,8 @@ const faqs: FaqItem[] = [
     icon: Ticket,
     question: "O que está incluso no DownWind Day de Natal?",
     answer: [
-      "Sábado, 12/12: downwind da Prainha até a P5 Kite House, com transfer da P5 até a Prainha.",
-      "Inclui hidratação, gorro de Papai Noel, apoio na água durante o percurso, apoio dos kite boys, registro fotográfico, day use na P5, brinde natalino, uma caipirinha ou água de coco de cortesia e a festa de confraternização na P5.",
+      "Sábado, 12/12: downwind da Prainha até a P5 Kite House. Abertura às 7h na P5 com café da manhã; a van sai para a Prainha às 8h30, no máximo.",
+      "Inclui café da manhã, van da P5 até a Prainha, hidratação, gorro de Papai Noel, apoio na água durante o percurso, apoio dos kite boys, registro fotográfico, day use na P5, brinde natalino, uma caipirinha ou água de coco de cortesia e a festa de confraternização na P5.",
       "São dois ingressos: sem lycra (R$ 100) ou com a lycra exclusiva P5 (R$ 120).",
     ],
   },
@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
     answer: [
       "Seu próprio equipamento de kite (kite, barra, trapézio e prancha).",
       "Protetor solar e roupa de neoprene ou lycra.",
-      "O horário de concentração na P5 Kite House será divulgado pela equipe.",
+      "Chegue às 7h na P5 Kite House para o café da manhã: a van sai para a Prainha às 8h30, no máximo.",
     ],
   },
   {
